@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """Baja los rayos reales del GOES-19 (GLM, NOAA) y arma rayos.json para la app.
 Uso:  pip install netCDF4 numpy ; python glm_a_json.py salida/rayos.json
-Fuente: bucket público de NOAA (sin clave). Zona: sur de Sudamérica (Mendoza y alrededores).
+Fuente: bucket público de NOAA (sin clave). Zona: toda la Argentina y alrededores.
 NO PROBADO con datos reales todavía: ejecutarlo una vez a mano y revisar el resultado."""
 import sys, os, re, json, time, io, urllib.request, xml.etree.ElementTree as ET
 from datetime import datetime, timezone, timedelta
 BUCKET = os.environ.get('GLM_BUCKET', 'noaa-goes19')
-LAT = (-36.0, -29.5); LON = (-72.5, -65.0); MINUTOS = 60
+LAT = (-56.0, -21.0); LON = (-76.0, -53.0); MINUTOS = 60
 EPOCH_GLM = 946728000  # 2000-01-01 12:00:00 UTC
 
 def get(url):
